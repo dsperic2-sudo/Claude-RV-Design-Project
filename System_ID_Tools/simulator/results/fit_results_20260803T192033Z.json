@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-08-03T19:20:33.605824+00:00",
+  "train_ids": [
+    "58_81",
+    "56_50",
+    "39_87",
+    "37_90",
+    "57_97",
+    "38_94",
+    "53_64",
+    "47_90",
+    "55_71",
+    "45_97",
+    "82_93",
+    "51_83",
+    "52_69",
+    "44_87",
+    "34_100",
+    "49_94",
+    "60_77",
+    "48_50"
+  ],
+  "test_ids": [
+    "50_94",
+    "24_85",
+    "59_90",
+    "54_74",
+    "42_32",
+    "41_97",
+    "43_59",
+    "46_80"
+  ],
+  "grid_points_evaluated": 156,
+  "train_loss": 0.33813406614429464,
+  "test_loss": 0.31492346428821105,
+  "default_test_loss": 0.3142841510273645,
+  "render_params": {
+    "r_in": 1.2,
+    "r_out": 2.5,
+    "t_acquire_s": 4.0,
+    "inner_tol": 0.35,
+    "slow_rate": 0.6,
+    "fast_rate": 100.0,
+    "var_window_s": 8.0,
+    "var_weight": 1.0,
+    "vel_weight": 1.0,
+    "disp_weight": 1.0,
+    "release_var_thresh": 1.0,
+    "release_vel_thresh": 1.6
+  },
+  "zone_params": {
+    "neutral_thresh": 6.0,
+    "active_thresh": 8.0
+  },
+  "loss_weights": {
+    "W_BADGE": 0.5,
+    "W_TRACE": 0.5
+  }
+}

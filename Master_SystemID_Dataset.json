@@ -1,0 +1,1327 @@
+{
+  "dataset_name": "Stabilized Flow State \u2014 Muse Session System Identification Dataset",
+  "dataset_version": "1.0",
+  "generated": "2026-07-28",
+  "purpose": "This file is the single-file I/O record of all EEG/Mind-trace session data analyzed to date, intended to be loaded into a NEW chat session so that analysis can continue without re-uploading dozens of individual image files (which hits Claude's per-conversation attachment limit). It replaces the need to re-derive prior results from scratch.",
+  "how_to_use_this_file_in_a_new_chat": [
+    "Upload this JSON file plus the two reference model documents (see model_reference_files below) at the start of a new chat.",
+    "Tell Claude: 'This is the master system-ID dataset from a prior conversation. Read it, then I will add new session data.'",
+    "Upload NEW session screenshots only (trace + EEG). Reference them by the next available session_id (see next_session_id_to_assign below).",
+    "Ask Claude to append new sessions to this file using the same schema, run the same extraction pipeline logic described in sessions[].source_files and eeg_analysis fields, and re-run the Rev.5/6 model classification.",
+    "Periodically ask Claude to re-export the updated master file so it can be carried into the next chat, keeping this as a living, growing dataset rather than a fixed snapshot."
+  ],
+  "critical_data_collection_instruction_going_forward": "Starting with new data collection, ALWAYS capture two EEG screenshots per session, not one: (1) the DEFAULT view the Muse app shows after ending a session, and (2) a SECOND screenshot taken after manually scrolling/shifting the Brainwave Powerbands chart horizontally so that t=0:00 (the very start of the session, including the calibration window) is visible on screen. The app does not show this window by default; it must be manually revealed and captured. Without capture #2, the calibration-window baseline (mu, sigma) cannot be computed for that session, and it will be flagged has_calibration_phase_eeg=false and excluded from quantitative z-score analysis, as happened for 26 of the 39 sessions in this dataset. This single habit change is the highest-leverage improvement available for future data quality.",
+  "model_reference_files": {
+    "block_diagram": "signal_processing_flow_rev6.png",
+    "technical_description": "Technical_Description_Rev6.docx",
+    "system_id_verification_report": "SysID_Report.docx",
+    "note": "These describe the current best-fit model (calm(t) = StateMachine[EMA[delta_z + theta_z]]) that all sessions in this dataset were tested against. Load these alongside this data file for full context."
+  },
+  "schema_notes": {
+    "session_id": "Clean sequential integer, 1..N, in original chronological upload order. Assign new sessions the next integer after next_session_id_to_assign.",
+    "legacy_sid": "Internal ID used during the original analysis (e.g. S20_100c). Kept for traceability only.",
+    "has_calibration_phase_eeg": "TRUE only if a second, time-shifted EEG screenshot revealing t=0-40s is available. This is the single most important data-quality flag in this file.",
+    "badge_pct": "The session summary percentage shown in the Muse app, verified to equal floor(100*calm/(active+neutral+calm)).",
+    "eeg_analysis.combined_post_calibration_z": "Sum of the largest post-calibration-window z-scores for delta and theta. Only meaningful when has_calibration_phase_eeg=true (or a single EEG image happens to start at/near t=0).",
+    "rev5_6_model_fit_classification": "GOOD_FIT | ANOMALY_unexplained_deviation | ANOMALY_no_response | NO_EEG_DATA. See SysID_Report.docx section 3 for definitions."
+  },
+  "summary_statistics": {
+    "total_sessions": 39,
+    "sessions_with_calibration_phase_eeg": 3,
+    "sessions_with_any_eeg": 36,
+    "sessions_no_eeg_at_all": 3,
+    "fit_classification_counts": {
+      "GOOD_FIT": 10,
+      "ANOMALY_unexplained_deviation": 3,
+      "ANOMALY_no_response": 0,
+      "NO_EEG_DATA": 26
+    }
+  },
+  "next_session_id_to_assign": 40,
+  "sessions": [
+    {
+      "session_id": 1,
+      "legacy_sid": "S01_Fig26",
+      "description": "Mar02 7min (first upload)",
+      "source_files": {
+        "trace_screenshot": "Fig26.png",
+        "eeg_screenshots": [
+          "Fig27.png"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 100,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 0,
+        "calm": 379,
+        "session_length": 379
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 2,
+      "legacy_sid": "S02_Fig28",
+      "description": "Mar01-ish 7min",
+      "source_files": {
+        "trace_screenshot": "Fig28.png",
+        "eeg_screenshots": [
+          "Fig29.png"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 99,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": null,
+        "calm": 362,
+        "session_length": 378
+      },
+      "dwell_time_low_confidence": true,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 3,
+      "legacy_sid": "S03_44_std",
+      "description": "Jul26 11:29am (standalone)",
+      "source_files": {
+        "trace_screenshot": "44.jpg",
+        "eeg_screenshots": [
+          "44_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "44_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 44,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 75,
+        "calm": 59,
+        "session_length": 134
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 4,
+      "legacy_sid": "S04_Hockey",
+      "description": "Jul06",
+      "source_files": {
+        "trace_screenshot": "1_Hockey.jpg",
+        "eeg_screenshots": [
+          "2_Hockey_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "2_Hockey_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 100,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 0,
+        "calm": 133,
+        "session_length": 133
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 5,
+      "legacy_sid": "S05_Ignition",
+      "description": "Jun30",
+      "source_files": {
+        "trace_screenshot": "3_Ignitition.jpg",
+        "eeg_screenshots": [
+          "4_Ignition_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "4_Ignition_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 94,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 8,
+        "calm": 130,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 10.41209390875489,
+        "delta_baseline_std_dB": 1.1601604952566562,
+        "theta_baseline_mean_dB": 7.6319271481942925,
+        "theta_baseline_std_dB": 0.3110429265063316,
+        "delta_peak_time_s": 86.9919279031657,
+        "combined_post_calibration_z": 2.0800988887875262
+      },
+      "rev5_6_model_fit_classification": "ANOMALY_unexplained_deviation"
+    },
+    {
+      "session_id": 6,
+      "legacy_sid": "S06_Dolphin",
+      "description": "Jul04",
+      "source_files": {
+        "trace_screenshot": "5_Dolphin__2_.jpg",
+        "eeg_screenshots": [
+          "6_Dolphin_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 130,
+        "session_length": 134
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 7,
+      "legacy_sid": "S07_62",
+      "description": "Jul25",
+      "source_files": {
+        "trace_screenshot": "7_62.jpg",
+        "eeg_screenshots": [
+          "8_62_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 62,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 51,
+        "calm": 86,
+        "session_length": 137
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 8,
+      "legacy_sid": "S08_100b",
+      "description": "Jul25",
+      "source_files": {
+        "trace_screenshot": "9_100.jpg",
+        "eeg_screenshots": [
+          "10_100_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "10_100_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 100,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 0,
+        "calm": 138,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": 9.413793103448274,
+        "theta_baseline_std_dB": 0.006095748113677264,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 9,
+      "legacy_sid": "S09_90a",
+      "description": "Jul25 12:39pm",
+      "source_files": {
+        "trace_screenshot": "11_90.jpg",
+        "eeg_screenshots": [
+          "12_90_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "12_90_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 90,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 13,
+        "calm": 126,
+        "session_length": 139
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 10,
+      "legacy_sid": "S10_97a",
+      "description": "Jul25 1:17pm",
+      "source_files": {
+        "trace_screenshot": "13_97.jpg",
+        "eeg_screenshots": [
+          "14_97_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "14_97_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 134,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 6.635158102698005,
+        "delta_baseline_std_dB": 0.3248942988615556,
+        "theta_baseline_mean_dB": 3.9217722412072504,
+        "theta_baseline_std_dB": 0.27437230195033563,
+        "delta_peak_time_s": 81.64134291256221,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 11,
+      "legacy_sid": "S11_94a",
+      "description": "Jul25 1:26pm",
+      "source_files": {
+        "trace_screenshot": "15_94.jpg",
+        "eeg_screenshots": [
+          "16_94_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "16_94_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 94,
+      "dwell_time_s": {
+        "active": 4,
+        "neutral": 4,
+        "calm": 134,
+        "session_length": 142
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 8.060700343875707,
+        "delta_baseline_std_dB": 1.012492870288085,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": 122.4486472958635,
+        "combined_post_calibration_z": 2.338985470310215
+      },
+      "rev5_6_model_fit_classification": "ANOMALY_unexplained_deviation"
+    },
+    {
+      "session_id": 12,
+      "legacy_sid": "S12_44dup",
+      "description": "Jul26 11:29am DUPLICATE of S03",
+      "source_files": {
+        "trace_screenshot": "17_44.jpg",
+        "eeg_screenshots": [
+          "18_44_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "18_44_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 44,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 75,
+        "calm": 59,
+        "session_length": 134
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 13,
+      "legacy_sid": "S13_81",
+      "description": "Jul26 11:39am",
+      "source_files": {
+        "trace_screenshot": "19_81.jpg",
+        "eeg_screenshots": [
+          "20_81_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "20_81_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 81,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 25,
+        "calm": 113,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 7.834872381622949,
+        "delta_baseline_std_dB": 0.6637610938538313,
+        "theta_baseline_mean_dB": 5.837903726708072,
+        "theta_baseline_std_dB": 0.21422454399664198,
+        "delta_peak_time_s": 131.65478050683555,
+        "combined_post_calibration_z": 3.294659432529808
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 14,
+      "legacy_sid": "S14_97b",
+      "description": "Jul26 11:47am",
+      "source_files": {
+        "trace_screenshot": "21_97.jpg",
+        "eeg_screenshots": [
+          "22_97_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 134,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 15,
+      "legacy_sid": "S15_85a",
+      "description": "Jul26 12:01pm",
+      "source_files": {
+        "trace_screenshot": "23_85.jpg",
+        "eeg_screenshots": [
+          "24_85_EEG.jpg",
+          "24_85_EEG_2.jpg"
+        ],
+        "eeg_file_used_for_analysis": "24_85_EEG_2.jpg"
+      },
+      "has_calibration_phase_eeg": true,
+      "calibration_phase_capture_note": "This session includes a second, time-shifted EEG screenshot that reveals the t=0-40s calibration window, permitting real baseline mu/sigma calculation.",
+      "badge_pct": 85,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 21,
+        "calm": 121,
+        "session_length": 142
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 6.83171642550317,
+        "delta_baseline_std_dB": 4.859163615822142,
+        "theta_baseline_mean_dB": 4.696093508603127,
+        "theta_baseline_std_dB": 1.6860546473120992,
+        "delta_peak_time_s": 117.86016601594542,
+        "combined_post_calibration_z": 5.373695015539613
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 16,
+      "legacy_sid": "S16_85b",
+      "description": "Jul26 12:10pm",
+      "source_files": {
+        "trace_screenshot": "25_85.jpg",
+        "eeg_screenshots": [
+          "26_85_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 85,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 21,
+        "calm": 121,
+        "session_length": 142
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 17,
+      "legacy_sid": "S17_97c",
+      "description": "Jul26 5:19pm",
+      "source_files": {
+        "trace_screenshot": "27_97.jpg",
+        "eeg_screenshots": [
+          "28_97_EEG.jpg",
+          "28_97_EEG_2.jpg"
+        ],
+        "eeg_file_used_for_analysis": "28_97_EEG_2.jpg"
+      },
+      "has_calibration_phase_eeg": true,
+      "calibration_phase_capture_note": "This session includes a second, time-shifted EEG screenshot that reveals the t=0-40s calibration window, permitting real baseline mu/sigma calculation.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 134,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 10.997899821027275,
+        "delta_baseline_std_dB": 3.56277115536008,
+        "theta_baseline_mean_dB": 7.821323301280483,
+        "theta_baseline_std_dB": 3.3699998985187345,
+        "delta_peak_time_s": 40.142721143641936,
+        "combined_post_calibration_z": 1.1220146789887582
+      },
+      "rev5_6_model_fit_classification": "ANOMALY_unexplained_deviation"
+    },
+    {
+      "session_id": 18,
+      "legacy_sid": "S18_97d",
+      "description": "Jul26 5:28pm",
+      "source_files": {
+        "trace_screenshot": "29_97.jpg",
+        "eeg_screenshots": [
+          "30_97_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "30_97_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 134,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 9.623419458789476,
+        "delta_baseline_std_dB": 3.4381490552205696,
+        "theta_baseline_mean_dB": 5.678516745966835,
+        "theta_baseline_std_dB": 2.0539070341611443,
+        "delta_peak_time_s": 68.59791317642271,
+        "combined_post_calibration_z": 6.744440691708145
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 19,
+      "legacy_sid": "S19_94b",
+      "description": "Jul26 5:36pm",
+      "source_files": {
+        "trace_screenshot": "31_94.jpg",
+        "eeg_screenshots": [
+          "32_94_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "32_94_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 94,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 8,
+        "calm": 126,
+        "session_length": 134
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 8.883103448698737,
+        "delta_baseline_std_dB": 4.917621952976197,
+        "theta_baseline_mean_dB": 4.022594335065054,
+        "theta_baseline_std_dB": 2.9851258612230938,
+        "delta_peak_time_s": 40.088521392178635,
+        "combined_post_calibration_z": 6.426757223237906
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 20,
+      "legacy_sid": "S20_100c",
+      "description": "Jul27 10:18am ANOMALY SESSION",
+      "source_files": {
+        "trace_screenshot": "33_100.jpg",
+        "eeg_screenshots": [
+          "34_100_EEG.jpg",
+          "34_100_EEG_2.jpg"
+        ],
+        "eeg_file_used_for_analysis": "34_100_EEG_2.jpg"
+      },
+      "has_calibration_phase_eeg": true,
+      "calibration_phase_capture_note": "This session includes a second, time-shifted EEG screenshot that reveals the t=0-40s calibration window, permitting real baseline mu/sigma calculation.",
+      "badge_pct": 100,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 0,
+        "calm": 138,
+        "session_length": 138
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 11.089284262163734,
+        "delta_baseline_std_dB": 4.170892953840381,
+        "theta_baseline_mean_dB": 9.918963394748346,
+        "theta_baseline_std_dB": 3.174578832316845,
+        "delta_peak_time_s": 96.05106541958071,
+        "combined_post_calibration_z": 2.077230109555394
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 21,
+      "legacy_sid": "S21_79a",
+      "description": "Jul27 10:31am",
+      "source_files": {
+        "trace_screenshot": "35_79.jpg",
+        "eeg_screenshots": [
+          "36_79_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "36_79_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 79,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 29,
+        "calm": 113,
+        "session_length": 142
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 5.157471245580535,
+        "delta_baseline_std_dB": 1.8997227963578684,
+        "theta_baseline_mean_dB": 3.1123345588235325,
+        "theta_baseline_std_dB": 1.0518575112087405,
+        "delta_peak_time_s": 78.16698480412467,
+        "combined_post_calibration_z": 24.669111398010518
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 22,
+      "legacy_sid": "S22_Mar2_98",
+      "description": "Mar02 7min",
+      "source_files": {
+        "trace_screenshot": "1_Mar2_98_7min.jpg",
+        "eeg_screenshots": [
+          "2_Mar2_98_7min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "2_Mar2_98_7min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 98,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 375,
+        "session_length": 379
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": -22.757575757575687,
+        "delta_baseline_std_dB": 0.742002254841022,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": 83.871195896197,
+        "combined_post_calibration_z": 49.987596195184004
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 23,
+      "legacy_sid": "S23_Mar1_95",
+      "description": "Mar01 7min",
+      "source_files": {
+        "trace_screenshot": "58_Mar1_95_7min.jpg",
+        "eeg_screenshots": [
+          "59_Mar1_95_7min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "59_Mar1_95_7min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 95,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 16,
+        "calm": 362,
+        "session_length": 378
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 1.860063709268459,
+        "delta_baseline_std_dB": 0.1598629632988915,
+        "theta_baseline_mean_dB": 2.0490154397343754,
+        "theta_baseline_std_dB": 0.11095309595211242,
+        "delta_peak_time_s": 77.25149038102917,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 24,
+      "legacy_sid": "S24_45",
+      "description": "Dec01-2025 5min, NO EEG",
+      "source_files": {
+        "trace_screenshot": "45.jpg",
+        "eeg_screenshots": [],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 45,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 140,
+        "calm": 119,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 25,
+      "legacy_sid": "S25_50",
+      "description": "Nov26-2025 5min, NO EEG",
+      "source_files": {
+        "trace_screenshot": "50.jpg",
+        "eeg_screenshots": [],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 50,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 127,
+        "calm": 132,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 26,
+      "legacy_sid": "S26_58",
+      "description": "Nov29-2025 5min, NO EEG",
+      "source_files": {
+        "trace_screenshot": "58_2.jpg",
+        "eeg_screenshots": [],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 58,
+      "dwell_time_s": {
+        "active": 4,
+        "neutral": 103,
+        "calm": 152,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 27,
+      "legacy_sid": "S27_94_15min",
+      "description": "May29 15min",
+      "source_files": {
+        "trace_screenshot": "94_15min_Ignition_Trace.jpg",
+        "eeg_screenshots": [
+          "94_15min_IgnitSpectral.jpg"
+        ],
+        "eeg_file_used_for_analysis": "94_15min_IgnitSpectral.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 94,
+      "dwell_time_s": {
+        "active": 8,
+        "neutral": 36,
+        "calm": 815,
+        "session_length": 859
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 28,
+      "legacy_sid": "S28_Dec16_93",
+      "description": "Dec16-2025 4min",
+      "source_files": {
+        "trace_screenshot": "1_Dec16_93_4min_green.jpg",
+        "eeg_screenshots": [
+          "2_Dec16_93_4min_Green_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "2_Dec16_93_4min_Green_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 93,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 12,
+        "calm": 186,
+        "session_length": 198
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 29,
+      "legacy_sid": "S29_Dec17_100",
+      "description": "Dec17-2025 4min",
+      "source_files": {
+        "trace_screenshot": "3_Dec17_100_4min_green_trace.jpg",
+        "eeg_screenshots": [
+          "4_Dec17_100_4min_Green_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "4_Dec17_100_4min_Green_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 100,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 0,
+        "calm": 199,
+        "session_length": 199
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 30,
+      "legacy_sid": "S30_Dec18_97",
+      "description": "Dec18-2025 4min",
+      "source_files": {
+        "trace_screenshot": "5_Dec18_97_4min.jpg",
+        "eeg_screenshots": [
+          "6_Dec18_97_4min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "6_Dec18_97_4min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 97,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 194,
+        "session_length": 198
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 31,
+      "legacy_sid": "S31_Jan5_93",
+      "description": "Jan05 4min, EEG ONLY no trace",
+      "source_files": {
+        "trace_screenshot": null,
+        "eeg_screenshots": [
+          "8_Jan5_93_4min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 93,
+      "dwell_time_s": {
+        "active": null,
+        "neutral": null,
+        "calm": null,
+        "session_length": null
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": false,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 32,
+      "legacy_sid": "S32_Jan6_94",
+      "description": "Jan06 4min (EEG file lacks _EEG suffix, confirmed via OCR)",
+      "source_files": {
+        "trace_screenshot": "9_Jan6_94_4min.jpg",
+        "eeg_screenshots": [
+          "10_Jan6_94_4min.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 94,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 12,
+        "calm": 190,
+        "session_length": 202
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 33,
+      "legacy_sid": "S33_Jan8_95",
+      "description": "Jan08 4min",
+      "source_files": {
+        "trace_screenshot": "11_Jan8_95_4min.jpg",
+        "eeg_screenshots": [
+          "12_Jan8_95_4min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "12_Jan8_95_4min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 95,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 8,
+        "calm": 190,
+        "session_length": 198
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 34,
+      "legacy_sid": "S34_Jan12_90",
+      "description": "Jan12 5min",
+      "source_files": {
+        "trace_screenshot": "14_Jan12_90_5min.jpg",
+        "eeg_screenshots": [
+          "15_Jan12_94_4min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 90,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 25,
+        "calm": 238,
+        "session_length": 263
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 35,
+      "legacy_sid": "S35_Jan14_92",
+      "description": "Jan14 5min",
+      "source_files": {
+        "trace_screenshot": "16_Jan14_92_5min.jpg",
+        "eeg_screenshots": [
+          "17_Jan14_92_5min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "17_Jan14_92_5min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 92,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 21,
+        "calm": 242,
+        "session_length": 263
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": -2.9236494822564696,
+        "delta_baseline_std_dB": 0.9229148311079675,
+        "theta_baseline_mean_dB": -4.6593345947650535,
+        "theta_baseline_std_dB": 0.03375747940292939,
+        "delta_peak_time_s": 223.4913401766284,
+        "combined_post_calibration_z": 6.518873151948211
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 36,
+      "legacy_sid": "S36_Jan25_98",
+      "description": "Jan25 5min",
+      "source_files": {
+        "trace_screenshot": "18_Jan25_98_5min.jpg",
+        "eeg_screenshots": [
+          "19_Jan25_98_5min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "19_Jan25_98_5min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 98,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 255,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 9.014828677264944,
+        "delta_baseline_std_dB": 0.9200021146909264,
+        "theta_baseline_mean_dB": 4.431451612903177,
+        "theta_baseline_std_dB": 0.47125695384287436,
+        "delta_peak_time_s": 140.93605568393914,
+        "combined_post_calibration_z": 31.560879000164782
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 37,
+      "legacy_sid": "S37_Jan29_98",
+      "description": "Jan29 5min",
+      "source_files": {
+        "trace_screenshot": "20_Jan29_98_5min.jpg",
+        "eeg_screenshots": [
+          "21_Jan29_98_5min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 98,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 4,
+        "calm": 255,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    },
+    {
+      "session_id": 38,
+      "legacy_sid": "S38_Feb11_90",
+      "description": "Feb11 5min (midday)",
+      "source_files": {
+        "trace_screenshot": "22_Feb11_90_5min.jpg",
+        "eeg_screenshots": [
+          "23_Feb11_90_5min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": "23_Feb11_90_5min_EEG.jpg"
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 90,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 25,
+        "calm": 234,
+        "session_length": 259
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": true,
+        "delta_baseline_mean_dB": 5.864414394892885,
+        "delta_baseline_std_dB": 0.7286981652213104,
+        "theta_baseline_mean_dB": 2.794095938931968,
+        "theta_baseline_std_dB": 0.3342164360450671,
+        "delta_peak_time_s": 51.518587236690024,
+        "combined_post_calibration_z": 12.497431731254665
+      },
+      "rev5_6_model_fit_classification": "GOOD_FIT"
+    },
+    {
+      "session_id": 39,
+      "legacy_sid": "S39_Feb11_79",
+      "description": "Feb11 5min (evening)",
+      "source_files": {
+        "trace_screenshot": "24_Feb11_79_5min.jpg",
+        "eeg_screenshots": [
+          "25_Feb11_79_5min_EEG.jpg"
+        ],
+        "eeg_file_used_for_analysis": null
+      },
+      "has_calibration_phase_eeg": false,
+      "calibration_phase_capture_note": "Only a default-view EEG screenshot is available (or none). The default Muse app view typically scrolls to hide the first ~40-60s, so calibration-window band power cannot be reliably extracted for this session.",
+      "badge_pct": 79,
+      "dwell_time_s": {
+        "active": 0,
+        "neutral": 53,
+        "calm": 205,
+        "session_length": 258
+      },
+      "dwell_time_low_confidence": false,
+      "had_deviation_from_calm": true,
+      "eeg_analysis": {
+        "extraction_succeeded": false,
+        "delta_baseline_mean_dB": null,
+        "delta_baseline_std_dB": null,
+        "theta_baseline_mean_dB": null,
+        "theta_baseline_std_dB": null,
+        "delta_peak_time_s": null,
+        "combined_post_calibration_z": null
+      },
+      "rev5_6_model_fit_classification": "NO_EEG_DATA"
+    }
+  ]
+}

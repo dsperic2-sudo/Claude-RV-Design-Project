@@ -1,0 +1,572 @@
+======================================================================
+AUTOMATED QC SUMMARY -- 51 sessions
+======================================================================
+Clean (no findings): 0 -- []
+Notes only (worth a look, not necessarily broken): 33 -- ['34_100', '37_90', '38_94', '39_87', '41_97', '43_59', '44_87', '45_97', '48_50', '49_94', '50_94', '51_83', '52_69', '54_74', '55_71', '56_50', '57_97', '59_90', '60_77', '62_94', '73_90', '74_80', '77_90', '79_98', '80_92', '82_93', '83_96', '84_44', '61_100', '66_97', '67_98', '70_94', '71_83']
+FLAGGED (real defect signature found): 18 -- ['24_85', '42_32', '46_80', '47_90', '53_64', '58_81', '64_99', '65_100', '69_98', '72_97', '76_93', '81_98', '85_94', '86_80', '87_85', '88_79', '89_92', '90_93']
+
+
+======================================================================
+SESSION 24_85  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 110-256 (147 pts) val=-0.796; idx 268-275 (8 pts) val=-0.510
+    NOTE: calm badge soft mismatch -- stored=85%, recomputed=92% (diff=7); dwell stored=0/21/121s, recomputed=0.0/10.5/127.5s
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=2.863
+  [alpha_dB]
+    FLAG: alpha_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=81.0-83.0s (5 pts) val=9.934
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=3.5-10.5s (15 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=1.5-19.0s (36 pts) -- check for identity crossing
+
+======================================================================
+SESSION 34_100  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 45-51 (7 pts) val=-0.386; idx 73-262 (190 pts) val=-0.395
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=10.080
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=75.0-86.0s (23 pts); t=123.5-138.0s (30 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=0.5-9.5s (19 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=0.5-20.5s (41 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=0.5-9.0s (18 pts) -- check for identity crossing
+
+======================================================================
+SESSION 37_90  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-7 (8 pts) val=0.490; idx 86-125 (40 pts) val=-0.265; idx 131-142 (12 pts) val=-0.245; idx 158-250 (93 pts) val=-0.347
+  [cross_band]
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 2 stretch(es) -- t=13.5-25.5s (25 pts); t=40.5-53.0s (26 pts) -- check for identity crossing
+
+======================================================================
+SESSION 38_94  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 99-152 (54 pts) val=-0.833; idx 153-157 (5 pts) val=-0.823; idx 160-233 (74 pts) val=-0.812; idx 251-257 (7 pts) val=-0.906
+    NOTE: calm badge soft mismatch -- stored=94%, recomputed=99% (diff=5); dwell stored=0/8/130s, recomputed=0.0/1.0/132.5s
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=168.5-178.5s (21 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=93.0-110.5s (36 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=8.5-15.5s (15 pts) -- check for identity crossing
+
+======================================================================
+SESSION 39_87  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 3-10 (8 pts) val=-0.449; idx 193-240 (48 pts) val=-0.367
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=3.425
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=3.482
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=8.750
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=3.0-18.0s (31 pts); t=34.5-42.5s (17 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 2 stretch(es) -- t=6.5-19.0s (26 pts); t=25.5-35.5s (21 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=27.0-36.0s (19 pts) -- check for identity crossing
+
+======================================================================
+SESSION 41_97  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 10 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 42-48 (7 pts) val=-0.571; idx 51-55 (5 pts) val=-0.562; idx 56-65 (10 pts) val=-0.561; idx 67-79 (13 pts) val=-0.561; idx 129-133 (5 pts) val=-0.562 (+5 more)
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=10.573
+
+======================================================================
+SESSION 42_32  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 6 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 7-19 (13 pts) val=0.500; idx 23-37 (15 pts) val=0.500; idx 40-53 (14 pts) val=0.500; idx 88-103 (16 pts) val=0.316; idx 156-162 (7 pts) val=-0.246 (+1 more)
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=6.149
+    FLAG: theta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=159.0-161.0s (5 pts) val=4.007
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.0-179.0s (7 pts) val=10.809
+    FLAG: alpha_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=96.5-98.5s (5 pts) val=10.465
+
+======================================================================
+SESSION 43_59  --  NOTES ONLY
+======================================================================
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=14.0-22.5s (18 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=16.5-27.0s (22 pts) -- check for identity crossing
+
+======================================================================
+SESSION 44_87  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 3 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-12 (13 pts) val=0.018; idx 34-238 (205 pts) val=-0.667; idx 247-254 (8 pts) val=-0.561
+    NOTE: calm badge soft mismatch -- stored=87%, recomputed=95% (diff=8); dwell stored=0/17/117s, recomputed=0.0/6.5/121.0s
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=10.105
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=29.0-37.0s (17 pts); t=71.5-79.0s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 2 stretch(es) -- t=8.0-15.0s (15 pts); t=18.5-29.0s (22 pts) -- check for identity crossing
+
+======================================================================
+SESSION 45_97  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 3 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-8 (9 pts) val=-0.531; idx 176-181 (6 pts) val=-0.408; idx 244-258 (15 pts) val=-0.429
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=6.333
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.0-178.0s (5 pts) val=3.311
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=8.199
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=14.598
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=32.0-42.5s (22 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=21.0-33.5s (26 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=2.5-10.0s (16 pts); t=26.5-41.5s (31 pts) -- check for identity crossing
+
+======================================================================
+SESSION 46_80  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 82-86 (5 pts) val=-0.245; idx 249-256 (8 pts) val=-0.306
+    FLAG: calm badge mismatch -- stored badge_pct=80, recomputed from calm_relative=89 (diff=9); dwell stored active/neutral/calm=0/26/107s, recomputed=0.0/13.5/115.0s -- possible 0-vs-+1 scale error
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=2.851
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=8.510
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=15.525
+  [cross_band]
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=22.0-39.5s (36 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=31.5-41.0s (20 pts) -- check for identity crossing
+
+======================================================================
+SESSION 47_90  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 3 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 11-16 (6 pts) val=-0.204; idx 117-126 (10 pts) val=-0.041; idx 252-258 (7 pts) val=-0.224
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=3.077
+  [alpha_dB]
+    FLAG: alpha_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=127.0-129.0s (5 pts) val=8.569
+
+======================================================================
+SESSION 48_50  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 151-155 (5 pts) val=0.204; idx 209-217 (9 pts) val=-0.163
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=3.285
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.0-178.0s (5 pts) val=9.020
+
+======================================================================
+SESSION 49_94  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 58-63 (6 pts) val=-0.245; idx 134-250 (117 pts) val=-0.449
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=4.781
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=73.0-80.5s (16 pts); t=107.5-119.5s (25 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 3 stretch(es) -- t=19.0-29.0s (21 pts); t=36.0-45.0s (19 pts); t=137.0-176.0s (79 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=9.5-18.0s (18 pts) -- check for identity crossing
+
+======================================================================
+SESSION 50_94  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 120-161 (42 pts) val=-0.204; idx 168-235 (68 pts) val=-0.245
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=8.257
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 4 stretch(es) -- t=14.0-29.5s (32 pts); t=77.0-85.0s (17 pts); t=120.0-138.5s (38 pts) (+1 more) -- check for identity crossing
+
+======================================================================
+SESSION 51_83  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 88-92 (5 pts) val=-0.367; idx 164-174 (11 pts) val=-0.327; idx 189-199 (11 pts) val=-0.245; idx 218-232 (15 pts) val=0.020
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=13.871
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=97.5-104.5s (15 pts); t=147.5-159.0s (24 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=8.5-41.5s (67 pts) -- check for identity crossing
+
+======================================================================
+SESSION 52_69  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 5 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-10 (11 pts) val=0.490; idx 48-54 (7 pts) val=0.133; idx 73-78 (6 pts) val=0.306; idx 156-176 (21 pts) val=-0.041; idx 210-258 (49 pts) val=-0.755
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=10.208
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=6.788
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=10.110
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=26.5-34.0s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=12.5-21.0s (18 pts) -- check for identity crossing
+
+======================================================================
+SESSION 53_64  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 5 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 53-57 (5 pts) val=0.286; idx 76-85 (10 pts) val=-0.367; idx 193-200 (8 pts) val=-0.265; idx 210-232 (23 pts) val=0.020; idx 243-250 (8 pts) val=-0.102
+    NOTE: calm badge soft mismatch -- stored=64%, recomputed=69% (diff=5); dwell stored=0/46/84s, recomputed=0.0/39.0/86.5s
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=4.678
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=9.350
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=14.610
+    FLAG: beta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=63.0-65.5s (6 pts) val=12.509
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=27.0-43.5s (34 pts) -- check for identity crossing
+
+======================================================================
+SESSION 54_74  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 199-205 (7 pts) val=-0.041; idx 247-255 (9 pts) val=-0.132
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.0-178.5s (6 pts) val=14.588
+  [cross_band]
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 3 stretch(es) -- t=4.0-12.0s (17 pts); t=16.0-23.0s (15 pts); t=31.0-38.0s (15 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=16.5-38.5s (45 pts) -- check for identity crossing
+
+======================================================================
+SESSION 55_71  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 31-37 (7 pts) val=-0.551; idx 59-64 (6 pts) val=-0.347; idx 74-78 (5 pts) val=-0.429; idx 156-165 (10 pts) val=0.020
+    NOTE: calm badge soft mismatch -- stored=71%, recomputed=76% (diff=5); dwell stored=0/38/96s, recomputed=0.0/30.5/97.5s
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=12.023
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=16.5-37.0s (42 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=2.0-18.0s (33 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=23.0-33.5s (22 pts) -- check for identity crossing
+
+======================================================================
+SESSION 56_50  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 101-107 (7 pts) val=-0.163; idx 115-122 (8 pts) val=-0.122; idx 168-177 (10 pts) val=-0.082; idx 205-217 (13 pts) val=0.388
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=175.5-178.0s (6 pts) val=9.694
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=13.634
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=80.5-90.0s (20 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=17.5-25.5s (17 pts) -- check for identity crossing
+
+======================================================================
+SESSION 57_97  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 6 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 127-132 (6 pts) val=-0.418; idx 138-143 (6 pts) val=-0.418; idx 146-157 (12 pts) val=-0.418; idx 159-165 (7 pts) val=-0.418; idx 198-237 (40 pts) val=-0.592 (+1 more)
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=5.059
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=9.439
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=14.0-22.5s (18 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 2 stretch(es) -- t=15.0-25.0s (21 pts); t=36.0-45.0s (19 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=15.0-22.0s (15 pts) -- check for identity crossing
+
+======================================================================
+SESSION 58_81  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 25-33 (9 pts) val=-0.367; idx 189-199 (11 pts) val=-0.102
+    NOTE: calm badge soft mismatch -- stored=81%, recomputed=87% (diff=6); dwell stored=0/25/109s, recomputed=0.0/17.0/112.5s
+  [delta_dB]
+    FLAG: delta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=174.0-180.0s (13 pts) val=8.170
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=12.177
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=82.5-91.0s (18 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=20.5-45.0s (50 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=15.5-43.0s (56 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=22.0-36.5s (30 pts) -- check for identity crossing
+
+======================================================================
+SESSION 59_90  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-8 (9 pts) val=0.500; idx 30-245 (216 pts) val=-0.246
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=9.522
+  [beta_dB]
+    NOTE: beta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=16.896
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=94.0-116.0s (45 pts); t=164.5-179.5s (31 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 3 stretch(es) -- t=5.5-18.0s (26 pts); t=20.5-45.5s (51 pts); t=107.0-114.0s (15 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=19.0-28.0s (19 pts) -- check for identity crossing
+
+======================================================================
+SESSION 60_77  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 3 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 35-40 (6 pts) val=-0.449; idx 60-65 (6 pts) val=-0.102; idx 249-256 (8 pts) val=-0.041
+  [delta_dB]
+    NOTE: delta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.5s (7 pts) val=3.544
+  [theta_dB]
+    NOTE: theta_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-178.5s (5 pts) val=2.861
+  [alpha_dB]
+    NOTE: alpha_dB has 1 flat run(s) matching the known shared ~3min/EEG1-edge boundary artifact -- t=176.5-179.0s (6 pts) val=8.645
+
+======================================================================
+SESSION 62_94  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 13 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-129 (130 pts) val=-0.388; idx 152-157 (6 pts) val=-0.816; idx 202-230 (29 pts) val=-0.816; idx 243-252 (10 pts) val=-0.826; idx 273-277 (5 pts) val=-0.827 (+8 more)
+
+======================================================================
+SESSION 64_99  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 173-178 (6 pts) val=-0.694; idx 196-653 (458 pts) val=-0.796; idx 686-1072 (387 pts) val=-0.857; idx 1082-1412 (331 pts) val=-0.898
+  [theta_dB]
+    FLAG: theta_dB has 5 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=66.0-76.5s (22 pts) val=2.562; t=77.0-87.0s (21 pts) val=2.561; t=87.5-97.5s (21 pts) val=2.560; t=98.0-108.0s (21 pts) val=2.559; t=108.5-111.5s (7 pts) val=2.558
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=192.0-215.5s (48 pts) -- check for identity crossing
+
+======================================================================
+SESSION 65_100  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-359 (360 pts) val=-0.418; idx 385-500 (116 pts) val=-0.776; idx 519-1068 (550 pts) val=-0.633; idx 1077-1082 (6 pts) val=-0.571
+  [theta_dB]
+    FLAG: theta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=597.0-599.5s (6 pts) val=6.828
+  [alpha_dB]
+    FLAG: alpha_dB has 2 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=325.5-331.0s (12 pts) val=11.797; t=473.5-475.5s (5 pts) val=11.763
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=51.5-64.5s (27 pts); t=449.5-457.0s (16 pts) -- check for identity crossing
+
+======================================================================
+SESSION 69_98  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 122-406 (285 pts) val=-0.684; idx 415-428 (14 pts) val=-0.684; idx 430-442 (13 pts) val=-0.684; idx 463-469 (7 pts) val=-0.571
+  [theta_dB]
+    FLAG: theta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=73.5-78.0s (10 pts) val=1.857
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 3 stretch(es) -- t=127.5-136.5s (19 pts); t=145.5-166.0s (42 pts); t=231.5-239.0s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 5 stretch(es) -- t=0.5-13.5s (27 pts); t=25.0-39.0s (29 pts); t=144.5-162.5s (37 pts) (+2 more) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 2 stretch(es) -- t=4.5-15.0s (22 pts); t=27.5-36.0s (18 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=5.0-13.0s (17 pts); t=28.5-35.5s (15 pts) -- check for identity crossing
+
+======================================================================
+SESSION 72_97  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 14 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 95-112 (18 pts) val=-0.604; idx 131-290 (160 pts) val=-0.417; idx 336-364 (29 pts) val=-0.614; idx 368-430 (63 pts) val=-0.614; idx 435-479 (45 pts) val=-0.614 (+9 more)
+  [alpha_dB]
+    FLAG: alpha_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=281.5-283.5s (5 pts) val=10.316
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=473.5-488.0s (30 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=460.0-467.5s (16 pts) -- check for identity crossing
+
+======================================================================
+SESSION 73_90  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 13 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 36-46 (11 pts) val=-0.614; idx 50-110 (61 pts) val=-0.614; idx 134-140 (7 pts) val=-0.229; idx 143-152 (10 pts) val=-0.229; idx 182-223 (42 pts) val=-0.688 (+8 more)
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 8 stretch(es) -- t=121.5-132.0s (22 pts); t=141.5-150.0s (18 pts); t=198.0-211.0s (27 pts) (+5 more) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 8 stretch(es) -- t=102.5-121.0s (38 pts); t=122.0-133.0s (23 pts); t=135.0-153.0s (37 pts) (+5 more) -- check for identity crossing
+
+======================================================================
+SESSION 74_80  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 12 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-10 (11 pts) val=0.292; idx 30-37 (8 pts) val=-0.562; idx 83-150 (68 pts) val=-0.396; idx 162-166 (5 pts) val=-0.500; idx 168-174 (7 pts) val=-0.510 (+7 more)
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=40.5-49.5s (19 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=381.0-388.0s (15 pts); t=401.5-411.0s (20 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=352.0-361.0s (19 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=385.5-397.0s (24 pts) -- check for identity crossing
+
+======================================================================
+SESSION 76_93  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 4 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 22-347 (326 pts) val=-0.755; idx 414-427 (14 pts) val=-0.888; idx 529-542 (14 pts) val=-0.888; idx 554-559 (6 pts) val=-0.888
+  [alpha_dB]
+    FLAG: alpha_dB has 2 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=147.5-149.5s (5 pts) val=12.340; t=492.0-494.5s (6 pts) val=9.871
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 3 stretch(es) -- t=294.0-304.5s (22 pts); t=323.5-331.0s (16 pts); t=556.5-566.0s (20 pts) -- check for identity crossing
+
+======================================================================
+SESSION 77_90  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 1 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 42-167 (126 pts) val=-0.469
+  [cross_band]
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=36.5-43.5s (15 pts) -- check for identity crossing
+
+======================================================================
+SESSION 79_98  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 1 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-348 (349 pts) val=-0.105
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=183.0-190.0s (15 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 3 stretch(es) -- t=14.5-33.0s (38 pts); t=43.5-51.0s (16 pts); t=194.5-221.5s (55 pts) -- check for identity crossing
+
+======================================================================
+SESSION 80_92  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 8 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 216-220 (5 pts) val=-0.551; idx 417-427 (11 pts) val=-0.735; idx 494-498 (5 pts) val=-0.786; idx 824-829 (6 pts) val=-0.012; idx 849-854 (6 pts) val=-0.592 (+3 more)
+
+======================================================================
+SESSION 81_98  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 5 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 24-37 (14 pts) val=-0.825; idx 38-104 (67 pts) val=-0.825; idx 107-211 (105 pts) val=-0.825; idx 214-223 (10 pts) val=-0.825; idx 225-369 (145 pts) val=-0.825
+  [beta_dB]
+    FLAG: beta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=173.5-175.5s (5 pts) val=20.347
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=15.0-23.5s (18 pts); t=77.5-85.0s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=8.0-22.0s (29 pts) -- check for identity crossing
+
+======================================================================
+SESSION 82_93  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 1 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 28-268 (241 pts) val=-0.500
+    NOTE: calm badge soft mismatch -- stored=93%, recomputed=100% (diff=7); dwell stored=0/12/165s, recomputed=0.0/0.0/134.5s
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=79.0-94.0s (31 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=0.5-13.0s (26 pts); t=31.5-41.5s (21 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=3.5-15.5s (25 pts) -- check for identity crossing
+
+======================================================================
+SESSION 83_96  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 19 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 185-189 (5 pts) val=-0.528; idx 540-544 (5 pts) val=-0.583; idx 590-594 (5 pts) val=-0.750; idx 671-679 (9 pts) val=-0.819; idx 723-727 (5 pts) val=-0.806 (+14 more)
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=865.5-872.5s (15 pts) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 3 stretch(es) -- t=720.0-731.5s (24 pts); t=784.0-791.5s (16 pts); t=796.0-812.0s (33 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 1 stretch(es) -- t=378.0-385.0s (15 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=844.0-858.0s (29 pts) -- check for identity crossing
+
+======================================================================
+SESSION 84_44  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 3 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-119 (120 pts) val=0.500; idx 152-236 (85 pts) val=-0.754; idx 246-254 (9 pts) val=-0.061
+
+======================================================================
+SESSION 85_94  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 22 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 25-33 (9 pts) val=-0.750; idx 43-110 (68 pts) val=-0.722; idx 124-128 (5 pts) val=-0.806; idx 146-214 (69 pts) val=-0.889; idx 219-317 (99 pts) val=-0.917 (+17 more)
+  [theta_dB]
+    FLAG: theta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=492.0-494.0s (5 pts) val=2.833
+  [alpha_dB]
+    FLAG: alpha_dB has 4 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=184.5-186.5s (5 pts) val=10.414; t=262.0-264.0s (5 pts) val=9.878; t=268.5-272.5s (9 pts) val=9.802; t=709.5-713.5s (9 pts) val=8.959
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 2 stretch(es) -- t=519.0-527.0s (17 pts); t=873.0-883.0s (21 pts) -- check for identity crossing
+
+======================================================================
+SESSION 86_80  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 14 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 56-111 (56 pts) val=-0.837; idx 150-183 (34 pts) val=-0.633; idx 194-199 (6 pts) val=-0.633; idx 228-234 (7 pts) val=-0.633; idx 237-243 (7 pts) val=-0.642 (+9 more)
+  [theta_dB]
+    FLAG: theta_dB has 2 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=60.0-63.5s (8 pts) val=2.936; t=64.0-76.0s (25 pts) val=2.935
+  [alpha_dB]
+    FLAG: alpha_dB has 14 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=81.5-83.5s (5 pts) val=8.986; t=219.5-221.5s (5 pts) val=11.491; t=282.0-284.0s (5 pts) val=11.763; t=312.5-314.5s (5 pts) val=11.653; t=316.0-318.0s (5 pts) val=11.667 (+9 more)
+  [beta_dB]
+    FLAG: beta_dB has 3 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=74.0-76.0s (5 pts) val=13.423; t=196.0-198.0s (5 pts) val=20.282; t=879.5-881.5s (5 pts) val=9.726
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 4 stretch(es) -- t=351.0-360.0s (19 pts); t=487.5-497.5s (21 pts); t=502.0-511.5s (20 pts) (+1 more) -- check for identity crossing
+
+======================================================================
+SESSION 87_85  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 6 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 6-56 (51 pts) val=-0.796; idx 235-241 (7 pts) val=-0.571; idx 525-530 (6 pts) val=-0.531; idx 540-546 (7 pts) val=-0.571; idx 1091-1097 (7 pts) val=0.020 (+1 more)
+  [theta_dB]
+    FLAG: theta_dB has 6 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=143.0-146.5s (8 pts) val=-0.261; t=153.5-155.5s (5 pts) val=0.000; t=164.5-168.5s (9 pts) val=-0.348; t=260.0-262.0s (5 pts) val=-0.435; t=373.0-375.0s (5 pts) val=2.376 (+1 more)
+  [alpha_dB]
+    FLAG: alpha_dB has 8 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=16.5-18.5s (5 pts) val=5.565; t=66.5-68.5s (5 pts) val=8.522; t=216.5-218.5s (5 pts) val=9.130; t=234.0-236.0s (5 pts) val=8.261; t=316.5-318.5s (5 pts) val=8.435 (+3 more)
+  [beta_dB]
+    FLAG: beta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=153.5-155.5s (5 pts) val=17.913
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 4 stretch(es) -- t=22.0-32.5s (22 pts); t=357.0-366.0s (19 pts); t=466.5-474.5s (17 pts) (+1 more) -- check for identity crossing
+    NOTE: alpha_dB and theta_dB stay within 1.0dB for 2 stretch(es) -- t=32.0-41.0s (19 pts); t=102.0-109.5s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 3 stretch(es) -- t=748.0-761.0s (27 pts); t=802.0-813.0s (23 pts); t=831.5-842.0s (22 pts) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=752.0-760.5s (18 pts) -- check for identity crossing
+    NOTE: beta_dB and theta_dB stay within 1.0dB for 1 stretch(es) -- t=17.0-30.0s (27 pts) -- check for identity crossing
+
+======================================================================
+SESSION 88_79  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 289-296 (8 pts) val=-0.040; idx 494-500 (7 pts) val=-0.120
+  [alpha_dB]
+    FLAG: alpha_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=82.0-85.0s (7 pts) val=7.518
+  [cross_band]
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 3 stretch(es) -- t=47.5-187.0s (280 pts); t=194.0-206.0s (25 pts); t=210.5-294.0s (168 pts) -- check for identity crossing
+
+======================================================================
+SESSION 89_92  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 7-11 (5 pts) val=-0.647; idx 500-505 (6 pts) val=-0.451
+  [beta_dB]
+    FLAG: beta_dB has 2 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=62.5-64.5s (5 pts) val=3.307; t=93.0-95.0s (5 pts) val=4.018
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=58.5-66.0s (16 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 6 stretch(es) -- t=45.5-60.5s (31 pts); t=72.5-84.5s (25 pts); t=92.0-135.0s (87 pts) (+3 more) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=57.5-68.0s (22 pts) -- check for identity crossing
+
+======================================================================
+SESSION 90_93  --  FLAGGED
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 363-368 (6 pts) val=-0.520; idx 503-508 (6 pts) val=-0.360
+  [beta_dB]
+    FLAG: beta_dB has 1 flat run(s) >=5 samples (shelf/gridline-latch signature) -- t=281.0-283.0s (5 pts) val=6.444
+  [cross_band]
+    NOTE: alpha_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=244.5-258.5s (29 pts) -- check for identity crossing
+    NOTE: alpha_dB and beta_dB stay within 1.0dB for 5 stretch(es) -- t=39.5-65.0s (52 pts); t=134.0-154.0s (41 pts); t=157.5-164.5s (15 pts) (+2 more) -- check for identity crossing
+    NOTE: beta_dB and delta_dB stay within 1.0dB for 1 stretch(es) -- t=246.0-259.0s (27 pts) -- check for identity crossing
+
+======================================================================
+SESSION 61_100  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 2 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 0-447 (448 pts) val=-0.333; idx 451-461 (11 pts) val=-0.316
+
+======================================================================
+SESSION 66_97  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 11 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 210-219 (10 pts) val=-0.438; idx 243-264 (22 pts) val=-0.583; idx 345-349 (5 pts) val=-0.417; idx 533-541 (9 pts) val=-0.261; idx 582-591 (10 pts) val=-0.833 (+6 more)
+
+======================================================================
+SESSION 67_98  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 7 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 10-527 (518 pts) val=-0.625; idx 543-949 (407 pts) val=-0.833; idx 965-971 (7 pts) val=-0.958; idx 977-1070 (94 pts) val=-0.938; idx 1086-1181 (96 pts) val=-0.917 (+2 more)
+
+======================================================================
+SESSION 70_94  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 16 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 12-88 (77 pts) val=-0.635; idx 92-113 (22 pts) val=-0.635; idx 117-186 (70 pts) val=-0.635; idx 191-268 (78 pts) val=-0.635; idx 272-367 (96 pts) val=-0.635 (+11 more)
+
+======================================================================
+SESSION 71_83  --  NOTES ONLY
+======================================================================
+  [calm_relative]
+    NOTE: calm_relative has 10 flat run(s) >=5 samples (may be genuine FHT, verify against source) -- idx 38-44 (7 pts) val=-0.083; idx 63-75 (13 pts) val=-0.260; idx 76-120 (45 pts) val=-0.261; idx 127-167 (41 pts) val=-0.261; idx 169-259 (91 pts) val=-0.261 (+5 more)
+    NOTE: calm badge soft mismatch -- stored=83%, recomputed=89% (diff=6); dwell stored=0/138/721s, recomputed=0.0/94.0/740.5s

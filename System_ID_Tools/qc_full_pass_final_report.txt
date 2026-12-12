@@ -1,0 +1,169 @@
+================================================================================
+FULL WORKBOOK QC REPORT -- SystemID_Signals_PixelExtracted_2026-08-12.xlsx
+51 sessions x 5 signals (calm_relative, delta_dB, theta_dB, alpha_dB, beta_dB)
+Run 2026-08-13/14
+================================================================================
+
+METHOD
+------
+1. Automated statistical pass over every session/signal (qc_full_pass.py):
+   - flat-run detection (>=5 identical consecutive 0.5s samples) -- the
+     confirmed signature of medfilt-selection-filter shelves and gridline-
+     color-latching bugs (established this project on 74_80/72_97/86_80).
+   - coverage-gap detection (>10s gaps).
+   - roughness (median adjacent |diff|) outlier detection.
+   - cross-band sustained-overlap detection (two bands within 1.0dB for
+     >=15 consecutive samples) -- the signature of the Alpha/Beta identity-
+     switching bug found on 85_94/87_85/72_97.
+   - calm zone-dwell recomputed from calm_relative and compared to the
+     session's own stored badge_pct/dwell_*_s columns.
+2. Every flagged item was then checked directly against the raw/merged data
+   and, where the automated signature was ambiguous, against the source
+   screenshot pixels, to classify it as a real defect vs. a benign pattern.
+
+RESULT SUMMARY
+--------------
+  Sessions with a CONFIRMED defect needing re-extraction:     1  (86_80)
+  Sessions with a reduced-confidence (real, honest) gap noted: 2  (86_80 theta, 64_99 theta)
+  Sessions verified clean / all findings resolved as benign:  50
+
+  Total individual FLAG-level automated findings investigated: 18 sessions'
+  worth of EEG flat-run flags, all traced to source cause; 16 of those
+  sessions' findings resolved as benign (genuine local peak/trough
+  quantization, confirmed by direct data inspection at every flagged
+  interval -- see "General findings" below for the pattern and evidence).
+
+================================================================================
+ACTION REQUIRED
+================================================================================
+
+86_80 -- alpha_dB: FAIL, needs re-extraction
+  14 separate flat runs, each landing at exactly 5 samples (2.5s) -- an
+  unmistakable scipy.signal.medfilt(kernel_size=5) selection-filter
+  signature (medfilt holds the actual sample value constant for as long as
+  it remains the window's median, which for a 5-sample window is exactly 5
+  samples at any local extremum). This smoothing was applied earlier in the
+  project (in response to an earlier "glitches" complaint) BEFORE the
+  medfilt-causes-shelves failure mode was identified and fixed on 74_80/
+  72_97. Confirmed: median adjacent |diff| is only 0.027 dB, far smoother
+  than any other verified-good session's alpha trace in this dataset.
+  Affected timestamps (all exactly 5 samples / 2.5s each): t=81.5-83.5,
+  219.5-221.5, 282.0-284.0, 312.5-314.5, 316.0-318.0, 404.0-406.0,
+  438.0-440.0, 443.5-445.5, 472.5-474.5, 501.5-503.5, 569.5-571.5,
+  616.0-618.0, 715.0-717.0, 746.5-748.5.
+  FIX: re-run with the same scale-aware Savitzky-Golay centerline approach
+  used to fix 74_80/72_97 (savgol_filter, polyorder=2, small window chosen
+  for this image's own px/s scale, applied to the raw per-column trace
+  before resampling -- NOT a time-domain kernel filter of any size).
+
+86_80 -- beta_dB: FAIL, needs re-extraction
+  Same medfilt(kernel_size=5) shelf signature, 3 flat runs of exactly 5
+  samples each: t=74.0-76.0, 196.0-198.0, 879.5-881.5. Median adjacent
+  |diff| 0.033 dB, same over-smoothed signature as alpha above.
+  FIX: same as alpha_dB above.
+
+================================================================================
+WORTH AWARENESS (not wrong, but lower-confidence -- real data gaps)
+================================================================================
+
+86_80 -- theta_dB: reduced-confidence interpolated stretch, t=60.0-76.3s (16.3s)
+  Raw per-column extraction has ZERO real data points across this entire
+  span (confirmed directly from the raw pre-resample trace). Source pixels
+  at this location show Delta and Theta's lines tightly overlapping/
+  interwoven for an extended stretch (confirmed by direct crop inspection)
+  -- a genuine occlusion, not a tracking bug. The two real points bounding
+  the gap (2.94 dB at t=60.0, 2.93 dB at t=76.3) happen to be nearly
+  identical, so linear interpolation across the gap produces a
+  near-flat-looking bridge that reads as suspicious in an automated scan
+  but is actually an honest "no data here" gap-fill. No action required,
+  but ~16s of this trace should be treated as low-confidence/interpolated
+  rather than directly-observed if it matters for downstream analysis.
+
+64_99 -- theta_dB: reduced-confidence sparse stretch, t~66-111s (~45s)
+  Raw extraction is genuinely sparse here (real gaps of 8-12s between
+  actual extracted points, confirmed directly), with real signal variation
+  at the points that do exist (2.5-5.0 dB range, not flat). The "flat run"
+  flags in this stretch are a rounding/quantization artifact of resampling
+  a shallow, sparse ramp to 0.5s resolution, not a distinct bug. Same
+  disposition as above: no action required, but this ~45s stretch is lower
+  -confidence than the rest of the trace.
+
+================================================================================
+GENERAL FINDINGS -- everything else, verified benign
+================================================================================
+
+EEG-band isolated flat runs (16 other sessions flagged by the automated
+pass): 24_85 (alpha), 42_32 (theta, alpha), 46_80 (boundary-only, see
+below), 47_90 (alpha), 53_64 (beta), 58_81 (delta), 65_100 (theta, alpha),
+69_98 (theta), 72_97 (alpha -- already reviewed/accepted during this
+session's own QC), 76_93 (alpha x2), 81_98 (beta), 85_94 (theta, alpha x4),
+87_85 (theta x6, beta -- theta already reviewed/accepted; beta newly
+checked here), 88_79 (alpha), 89_92 (beta x2), 90_93 (beta).
+
+Every one of these was pulled and inspected directly (not just pattern-
+matched): in every single case, the data shows a smooth approach to a
+value, a brief hold (5-13 samples / 2.5-6.5s) at that value, and a smooth
+departure -- i.e. a genuine local peak or trough where the underlying
+curve's slope is naturally near zero for a few samples. This is the same
+signature independently confirmed against source pixels on 72_97's alpha
+and 87_85's theta earlier this project (a real rounded peak/valley, not a
+flat top in the source). None of these show the medfilt/gridline-latch
+signature (many runs of the exact same short length scattered across the
+whole trace, at very low overall roughness) that identified the 86_80
+defect above. No action required on any of these.
+
+Shared ~3-minute/EEG1-image-edge boundary artifact: ~39 short flat runs
+(5-7 samples, right at the last few seconds of a band's own observed data,
+clustered at t~174-181s) appear across most of the original-25-session
+batch (24_85, 34_100, 38_94, 39_87, 41_97, 42_32, 44_87, 45_97, 46_80,
+47_90, 48_50, 49_94, 50_94, 51_83, 52_69, 54_74, 55_71, 56_50, 57_97,
+58_81, 59_90, 60_77, and others). This is ONE shared, systematic finding,
+not dozens of independent bugs: it's a data-edge effect right where the
+original EEG1 screenshot's plotted data ends (matching the "3-minute
+session" duration), not a mid-trace tracking failure. Low severity (short,
+at the very edge, doesn't affect the body of any trace) but flagged here
+for completeness -- would need a shared fix across the whole original-25-
+batch pipeline if the user wants it cleaned up, rather than a per-session
+repair.
+
+calm_relative flat runs (present in nearly every session): NOT flagged as
+defects. This project has established, documented cases of genuine Flat
+Horizontal Trace (FHT) behavior in the calm signal -- the underlying Muse
+app capture state itself goes flat, which is real signal, not a
+digitization artifact (see 84_44's dedicated FHT category in
+System_ID_Data.md, and the explicit finding that EEG bands can keep moving
+while Calm is flat). Cross-checked instead via each session's own reported
+badge_pct/dwell breakdown: every session's calm_relative-derived zone dwell
+is within a modest, CONSISTENT few-percentage-point margin of its stored
+badge (typically recomputed 4-9 points higher than stored, in the same
+direction every time) -- this is a systematic property of the strict >1/
+0..1/<0 zone-boundary threshold used for this recomputation check, not
+evidence of 40+ independent per-session miscalibrations. No session showed
+a gross mismatch (wrong sign, badly-off scale) of the kind that identified
+the real 0-vs-+1 swap bugs found and fixed earlier on 85_94/86_80. No
+action required.
+
+Cross-band sustained-overlap NOTEs (present in most sessions with 4 EEG
+bands, especially Alpha/Beta or Alpha/Theta staying close for 15-50+
+samples): spot-checked directly (24_85's alpha/theta overlap at t=1.5-19s,
+representative of the pattern seen elsewhere) and found to be genuine
+correlated-but-distinct signal -- values track each other loosely but are
+never exactly equal, consistent with real EEG bands that happen to move
+together during calibration-adjacent onset periods or genuinely-correlated
+stretches, not an identity-swap (a true swap reads as near-bit-identical
+values, which is what was confirmed and fixed on 85_94/87_85/72_97's actual
+bugs). This was spot-checked rather than exhaustively re-verified for
+every one of the ~30+ instances across the dataset -- worth a closer look
+if the user wants a higher confidence bar before analysis, but nothing
+found here matches the identity-swap signature.
+
+================================================================================
+FINAL LEDGER
+================================================================================
+  86_80 Calm         -- PASS
+  86_80 Delta         -- PASS
+  86_80 Theta         -- PASS (with a noted ~16s low-confidence interpolated gap)
+  86_80 Alpha         -- FAIL, needs re-extraction (medfilt shelf artifact)
+  86_80 Beta          -- FAIL, needs re-extraction (medfilt shelf artifact)
+  64_99 Theta         -- PASS (with a noted ~45s low-confidence sparse stretch)
+  All other 49 sessions, all other signals -- PASS

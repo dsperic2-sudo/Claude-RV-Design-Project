@@ -1,0 +1,4 @@
+band,t_s,before,fixed,method
+theta_dB,51.5,4.242,7.074,"span-fill (anchors t=51.0->7.064, t=61.0->7.265)"
+theta_dB,60.5,7.155,7.255,"span-fill (anchors t=51.0->7.064, t=61.0->7.265)"
+delta_dB,65.5,12.42,10.894,immediate-neighbor midpoint
