@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""
+muse_state_machine_REV10_switching_sandbox.py
+
+State-machine-specific Revision 10 research module.
+
+This module intentionally separates two identification problems:
+
+1. Output morphology FSM:
+   Identifies HOLD/MOVE, release, and recapture parameters directly from
+   rendered Calm traces. It can use long trace-only sessions and therefore
+   does not require EEG or a valid calibration baseline.
+
+2. EEG-driven state FSM:
+   Learns HOLD probability from calibration-normalized multiscale EEG features,
+   then applies explicit acquisition/release hysteresis. Sessions lacking a
+   usable calibration window may use the frozen borrowed robust baseline below.
+
+This is a clean-room research model, not a claim about proprietary Muse code.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Iterable, Optional, Tuple
+import math
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+
+
+BORROWED_BASELINE = {
+    "delta": (12.9430, 2.2995126),
+    "theta": (10.7915, 2.2698606),
+    "alpha": (9.7440, 1.6619946),
+    "beta": (10.2850, 0.9725856),
+}
+
+
+@dataclass
+class MorphologyFSMParams:
+    window_s: float = 3.0
+    acquire_range: float = 0.04
+    acquire_slope: float = 0.01
+    release_range: float = 0.12
+    release_slope: float = 0.008
+    acquire_dwell_s: float = 3.0
+    release_dwell_s: float = 0.5
+    minimum_hold_s: float = 3.0
+    dt: float = 0.5
+
+
+class MorphologyFSM:
+    """Causal trace-state recognizer fitted on the switching-only sandbox."""
+
+    def __init__(self, params: MorphologyFSMParams = MorphologyFSMParams()):
+        self.p = params
+
+    @staticmethod
+    def _window_stats(y: np.ndarray, n: int, dt: float) -> Tuple[np.ndarray, np.ndarray]:
+        local_range = np.zeros(len(y), dtype=float)
+        local_slope = np.zeros(len(y), dtype=float)
+        for i in range(len(y)):
+            start = max(0, i - n + 1)
+            w = y[start:i + 1]
+            local_range[i] = float(np.ptp(w))
+            if len(w) >= 2:
+                x = np.arange(len(w), dtype=float) * dt
+                local_slope[i] = abs(float(np.polyfit(x, w, 1)[0]))
+        return local_range, local_slope
+
+    def predict_state(self, calm_trace: Iterable[float]) -> np.ndarray:
+        y = np.asarray(list(calm_trace), dtype=float)
+        n = max(2, int(round(self.p.window_s / self.p.dt)))
+        local_range, local_slope = self._window_stats(y, n, self.p.dt)
+
+        state = 0  # 0=MOVE, 1=HOLD
+        out = np.zeros(len(y), dtype=int)
+        acquire_count = 0
+        release_count = 0
+        hold_age = 0
+
+        acquire_n = max(1, int(round(self.p.acquire_dwell_s / self.p.dt)))
+        release_n = max(1, int(round(self.p.release_dwell_s / self.p.dt)))
+        minimum_hold_n = max(0, int(round(self.p.minimum_hold_s / self.p.dt)))
+
+        for i in range(len(y)):
+            if state == 0:
+                stable = (
+                    local_range[i] <= self.p.acquire_range
+                    and local_slope[i] <= self.p.acquire_slope
+                )
+                acquire_count = acquire_count + 1 if stable else 0
+                if acquire_count >= acquire_n:
+                    state = 1
+                    hold_age = 0
+                    acquire_count = 0
+            else:
+                hold_age += 1
+                unstable = (
+                    local_range[i] >= self.p.release_range
+                    or local_slope[i] >= self.p.release_slope
+                )
+                release_count = (
+                    release_count + 1
+                    if unstable and hold_age >= minimum_hold_n
+                    else 0
+                )
+                if release_count >= release_n:
+                    state = 0
+                    hold_age = 0
+                    release_count = 0
+            out[i] = state
+        return out
+
+
+@dataclass
+class EEGStateFSMParams:
+    acquire_probability: float = 0.45
+    release_probability: float = 0.25
+    acquire_dwell_s: float = 1.5
+    release_dwell_s: float = 0.5
+    minimum_hold_s: float = 10.0
+    minimum_move_s: float = 1.0
+    dt: float = 0.5
+    logistic_c: float = 0.1
+
+
+class EEGDrivenStateFSM:
+    """
+    EEG-driven HOLD/MOVE model.
+
+    The feature matrix should contain causal calibration-normalized EEG features.
+    The fitted classifier estimates P(HOLD). Explicit hysteresis then produces
+    the state sequence.
+    """
+
+    def __init__(self, params: EEGStateFSMParams = EEGStateFSMParams()):
+        self.p = params
+        self.model = Pipeline([
+            ("scale", StandardScaler()),
+            ("classifier", LogisticRegression(
+                C=params.logistic_c,
+                class_weight="balanced",
+                max_iter=3000,
+            )),
+        ])
+        self._fit = False
+
+    def fit(self, x: np.ndarray, state_labels: np.ndarray) -> "EEGDrivenStateFSM":
+        self.model.fit(np.asarray(x, dtype=float), np.asarray(state_labels, dtype=int))
+        self._fit = True
+        return self
+
+    def predict_probability(self, x: np.ndarray) -> np.ndarray:
+        if not self._fit:
+            raise RuntimeError("Call fit() before predict_probability().")
+        return self.model.predict_proba(np.asarray(x, dtype=float))[:, 1]
+
+    def apply_hysteresis(self, hold_probability: np.ndarray) -> np.ndarray:
+        p = np.asarray(hold_probability, dtype=float)
+        state = 0
+        out = np.zeros(len(p), dtype=int)
+        acquire_count = release_count = 0
+        hold_age = move_age = 10**9
+
+        acquire_n = max(1, int(round(self.p.acquire_dwell_s / self.p.dt)))
+        release_n = max(1, int(round(self.p.release_dwell_s / self.p.dt)))
+        minimum_hold_n = max(0, int(round(self.p.minimum_hold_s / self.p.dt)))
+        minimum_move_n = max(0, int(round(self.p.minimum_move_s / self.p.dt)))
+
+        for i, probability in enumerate(p):
+            if state == 0:
+                move_age += 1
+                hold_age = 0
+                if probability >= self.p.acquire_probability and move_age >= minimum_move_n:
+                    acquire_count += 1
+                else:
+                    acquire_count = 0
+                if acquire_count >= acquire_n:
+                    state = 1
+                    acquire_count = 0
+                    hold_age = 0
+            else:
+                hold_age += 1
+                move_age = 0
+                if probability <= self.p.release_probability and hold_age >= minimum_hold_n:
+                    release_count += 1
+                else:
+                    release_count = 0
+                if release_count >= release_n:
+                    state = 0
+                    release_count = 0
+                    move_age = 0
+            out[i] = state
+        return out
+
+    def predict_state(self, x: np.ndarray) -> np.ndarray:
+        return self.apply_hysteresis(self.predict_probability(x))

@@ -1,0 +1,12 @@
+band,t_s,before,fixed,method
+delta_dB,46.5,3.107,7.395,"span-fill (anchors t=46.0->7.384, t=51.0->7.498)"
+delta_dB,50.5,7.437,7.487,"span-fill (anchors t=46.0->7.384, t=51.0->7.498)"
+theta_dB,251.5,2.542,4.76,immediate-neighbor midpoint
+delta_dB,303.5,11.341,12.879,immediate-neighbor midpoint
+delta_dB,326.5,8.496,12.09,"span-fill (anchors t=326.0->12.094, t=329.5->12.067)"
+delta_dB,329.0,12.09,12.071,"span-fill (anchors t=326.0->12.094, t=329.5->12.067)"
+delta_dB,475.0,10.058,11.309,immediate-neighbor midpoint
+delta_dB,535.5,3.786,4.794,immediate-neighbor midpoint
+delta_dB,561.5,5.255,9.048,"span-fill (anchors t=561.0->9.004, t=565.5->9.399)"
+delta_dB,565.0,9.361,9.355,"span-fill (anchors t=561.0->9.004, t=565.5->9.399)"
+delta_dB,588.5,6.932,8.655,immediate-neighbor midpoint
